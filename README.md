@@ -11,7 +11,7 @@ Build an end-to-end data engineering solution that ingests pharmaceutical sales,
 - **Multi-Source Data Ingestion**: Handles CSV and JSON formats from various pharmaceutical data sources
 - **Data Quality Framework**: Configurable validation rules with automated scoring and quarantine mechanisms
 - **Layered SQL Architecture**: Staging → Intermediate → Marts pattern for clean data transformations
-- **REST API**: Express.js API exposing analytical endpoints
+- **REST API**: FastAPI exposing analytical endpoints with automatic OpenAPI docs
 - **Interactive Dashboard**: React-based visualization with dashboard metrics
 - **Automated Testing**: Python unit tests and SQL assertion tests
 - **CI/CD Pipeline**: GitHub Actions for automated testing and quality checks
@@ -32,7 +32,7 @@ Raw Data Sources (CSV/JSON)
         ↓
     Analytics Tables (Marts)
         ↓
-    Express REST API
+    FastAPI REST API
         ↓
     React Dashboard
 ```
@@ -43,7 +43,7 @@ Raw Data Sources (CSV/JSON)
 |-------|------------|
 | **Data Processing** | Python 3.11, Pandas |
 | **Database** | PostgreSQL 15 |
-| **API** | Node.js, Express.js |
+| **API** | Python, FastAPI, Uvicorn |
 | **Frontend** | React 18, Vite, Recharts |
 | **Testing** | pytest, SQL assertions |
 | **Orchestration** | APScheduler |
@@ -81,6 +81,9 @@ docker-compose exec pipeline python -m src.pipeline
 
 5. **Access the dashboard**
 Open http://localhost:3000 in your browser
+
+6. **Explore the API documentation**
+FastAPI provides interactive API docs at http://localhost:5000/docs
 
 ### API Endpoints
 
@@ -135,7 +138,7 @@ pharmaflow/
 │   ├── staging/          # Stage layer SQL
 │   ├── intermediate/     # Intermediate layer SQL
 │   └── marts/            # Analytics layer SQL
-├── api/                  # Express REST API
+├── api/                  # FastAPI REST API
 ├── dashboard/            # React frontend
 ├── tests/                # Test suite
 └── docker-compose.yml    # Container orchestration
