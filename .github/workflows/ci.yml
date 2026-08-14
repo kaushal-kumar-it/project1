@@ -1,0 +1,114 @@
+name: PharmaFlow CI Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: pharmaflow
+          POSTGRES_USER: pharmaflow_user
+          POSTGRES_PASSWORD: pharmaflow_pass
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    
+    - name: Install Python dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Generate synthetic data
+      run: |
+        python scripts/generate_pharma_data.py
+    
+    - name: Download Kaggle sales data (mock for CI)
+      run: |
+        # In a real scenario, you'd download from Kaggle using API
+        # For CI, we'll create a minimal mock file
+        echo "datum,M01AB,M01AE,N02BA,N02BE,N05B,N05C,R03,R06" > data/raw/sales_raw.csv
+        echo "2019-01-01,100,200,150,300,50,75,120,90" >> data/raw/sales_raw.csv
+        echo "2019-01-02,110,210,160,310,55,80,125,95" >> data/raw/sales_raw.csv
+    
+    - name: Run pytest unit tests
+      env:
+        POSTGRES_HOST: localhost
+        POSTGRES_PORT: 5432
+        POSTGRES_DB: pharmaflow
+        POSTGRES_USER: pharmaflow_user
+        POSTGRES_PASSWORD: pharmaflow_pass
+      run: |
+        pytest tests/test_ingestion.py tests/test_quality_rules.py -v
+    
+    - name: Run pipeline
+      env:
+        POSTGRES_HOST: localhost
+        POSTGRES_PORT: 5432
+        POSTGRES_DB: pharmaflow
+        POSTGRES_USER: pharmaflow_user
+        POSTGRES_PASSWORD: pharmaflow_pass
+      run: |
+        python -m src.pipeline
+    
+    - name: Run SQL assertion tests
+      env:
+        POSTGRES_HOST: localhost
+        POSTGRES_PORT: 5432
+        POSTGRES_DB: pharmaflow
+        POSTGRES_USER: pharmaflow_user
+        POSTGRES_PASSWORD: pharmaflow_pass
+      run: |
+        python tests/test_sql_assertions.py
+    
+    - name: Check quality score threshold
+      run: |
+        python -c "
+        import json
+        import sys
+        
+        try:
+            with open('data/quality_scores.json', 'r') as f:
+                scores = json.load(f)
+                latest_score = scores[-1]['quality_score']
+                print(f'Latest quality score: {latest_score}%')
+                
+                threshold = 90
+                if latest_score < threshold:
+                    print(f'❌ Quality score {latest_score}% is below threshold {threshold}%')
+                    sys.exit(1)
+                else:
+                    print(f'✅ Quality score {latest_score}% meets threshold {threshold}%')
+        except FileNotFoundError:
+            print('⚠️  No quality score file found')
+            sys.exit(0)
+        "
+    
+    - name: Upload pipeline artifacts
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: pipeline-results
+        path: |
+          data/quarantine/
+          data/quality_scores.json
