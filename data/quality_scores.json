@@ -1,0 +1,182 @@
+[
+  {
+    "timestamp": "2026-08-14T06:07:23.248581",
+    "quality_score": 75.13,
+    "tables": {
+      "sales": {
+        "original_count": 2106,
+        "final_count": 2106,
+        "rejected_count": 0,
+        "rules_applied": 3
+      },
+      "prescriptions": {
+        "original_count": 5050,
+        "final_count": 1189,
+        "rejected_count": 3861,
+        "rules_applied": 5
+      },
+      "product_master": {
+        "original_count": 48,
+        "final_count": 42,
+        "rejected_count": 6,
+        "rules_applied": 4
+      },
+      "inventory": {
+        "original_count": 9410,
+        "final_count": 9145,
+        "rejected_count": 265,
+        "rules_applied": 3
+      }
+    }
+  },
+  {
+    "timestamp": "2026-08-14T06:10:07.493642",
+    "quality_score": 75.13,
+    "tables": {
+      "sales": {
+        "original_count": 2106,
+        "final_count": 2106,
+        "rejected_count": 0,
+        "rules_applied": 3
+      },
+      "prescriptions": {
+        "original_count": 5050,
+        "final_count": 1189,
+        "rejected_count": 3861,
+        "rules_applied": 5
+      },
+      "product_master": {
+        "original_count": 48,
+        "final_count": 42,
+        "rejected_count": 6,
+        "rules_applied": 4
+      },
+      "inventory": {
+        "original_count": 9410,
+        "final_count": 9145,
+        "rejected_count": 265,
+        "rules_applied": 3
+      }
+    }
+  },
+  {
+    "timestamp": "2026-08-14T06:10:55.589952",
+    "quality_score": 75.13,
+    "tables": {
+      "sales": {
+        "original_count": 2106,
+        "final_count": 2106,
+        "rejected_count": 0,
+        "rules_applied": 3
+      },
+      "prescriptions": {
+        "original_count": 5050,
+        "final_count": 1189,
+        "rejected_count": 3861,
+        "rules_applied": 5
+      },
+      "product_master": {
+        "original_count": 48,
+        "final_count": 42,
+        "rejected_count": 6,
+        "rules_applied": 4
+      },
+      "inventory": {
+        "original_count": 9410,
+        "final_count": 9145,
+        "rejected_count": 265,
+        "rules_applied": 3
+      }
+    }
+  },
+  {
+    "timestamp": "2026-08-14T06:11:28.932204",
+    "quality_score": 75.13,
+    "tables": {
+      "sales": {
+        "original_count": 2106,
+        "final_count": 2106,
+        "rejected_count": 0,
+        "rules_applied": 3
+      },
+      "prescriptions": {
+        "original_count": 5050,
+        "final_count": 1189,
+        "rejected_count": 3861,
+        "rules_applied": 5
+      },
+      "product_master": {
+        "original_count": 48,
+        "final_count": 42,
+        "rejected_count": 6,
+        "rules_applied": 4
+      },
+      "inventory": {
+        "original_count": 9410,
+        "final_count": 9145,
+        "rejected_count": 265,
+        "rules_applied": 3
+      }
+    }
+  },
+  {
+    "timestamp": "2026-08-14T06:11:57.629691",
+    "quality_score": 75.13,
+    "tables": {
+      "sales": {
+        "original_count": 2106,
+        "final_count": 2106,
+        "rejected_count": 0,
+        "rules_applied": 3
+      },
+      "prescriptions": {
+        "original_count": 5050,
+        "final_count": 1189,
+        "rejected_count": 3861,
+        "rules_applied": 5
+      },
+      "product_master": {
+        "original_count": 48,
+        "final_count": 42,
+        "rejected_count": 6,
+        "rules_applied": 4
+      },
+      "inventory": {
+        "original_count": 9410,
+        "final_count": 9145,
+        "rejected_count": 265,
+        "rules_applied": 3
+      }
+    }
+  },
+  {
+    "timestamp": "2026-08-14T06:12:22.838594",
+    "quality_score": 75.13,
+    "tables": {
+      "sales": {
+        "original_count": 2106,
+        "final_count": 2106,
+        "rejected_count": 0,
+        "rules_applied": 3
+      },
+      "prescriptions": {
+        "original_count": 5050,
+        "final_count": 1189,
+        "rejected_count": 3861,
+        "rules_applied": 5
+      },
+      "product_master": {
+        "original_count": 48,
+        "final_count": 42,
+        "rejected_count": 6,
+        "rules_applied": 4
+      },
+      "inventory": {
+        "original_count": 9410,
+        "final_count": 9145,
+        "rejected_count": 265,
+        "rules_applied": 3
+      }
+    }
+  }
+]
