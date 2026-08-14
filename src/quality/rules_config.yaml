@@ -1,0 +1,85 @@
+# Data Quality Rules Configuration
+# Each rule is applied to the specified table during the quality validation stage
+
+product_master:
+  - rule_type: non_null
+    columns: [product_id, drug_name, atc_code]
+    severity: error
+    description: "Critical fields must not be null"
+  
+  - rule_type: no_duplicates
+    columns: [product_id]
+    severity: error
+    description: "Product ID must be unique"
+  
+  - rule_type: non_negative
+    columns: [unit_price]
+    severity: error
+    description: "Unit price must be non-negative"
+  
+  - rule_type: date_format
+    column: launch_date
+    format: "%Y-%m-%d"
+    severity: warning
+    description: "Launch date must be in ISO format"
+
+prescriptions:
+  - rule_type: non_null
+    columns: [prescription_id, product_id, region, month]
+    severity: error
+    description: "Core fields must not be null"
+  
+  - rule_type: no_duplicates
+    columns: [prescription_id]
+    severity: error
+    description: "Prescription ID must be unique"
+  
+  - rule_type: non_negative
+    columns: [prescription_count]
+    severity: error
+    description: "Prescription count must be non-negative"
+  
+  - rule_type: date_parseable
+    column: month
+    severity: error
+    description: "Month must be a parseable date"
+  
+  - rule_type: date_range
+    column: month
+    min_date: "2014-01-01"
+    max_date: "2020-12-31"
+    severity: warning
+    description: "Date should fall within expected range"
+
+inventory:
+  - rule_type: non_null
+    columns: [inventory_id, product_id, warehouse, snapshot_date]
+    severity: error
+    description: "Required fields must not be null"
+  
+  - rule_type: non_negative
+    columns: [stock_level, reorder_point]
+    severity: error
+    description: "Stock levels must be non-negative"
+  
+  - rule_type: date_format
+    column: snapshot_date
+    format: "%Y-%m-%d"
+    severity: error
+    description: "Snapshot date must be in ISO format"
+
+sales:
+  - rule_type: non_null
+    columns: [datum]
+    severity: error
+    description: "Critical fields must not be null"
+  
+  - rule_type: date_parseable
+    column: datum
+    severity: error
+    description: "Date must be parseable"
+  
+  - rule_type: non_negative
+    columns: [M01AB, M01AE, N02BA, N02BE, N05B, N05C, R03, R06]
+    severity: warning
+    description: "Sales quantities should be non-negative"
